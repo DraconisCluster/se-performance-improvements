@@ -15,8 +15,8 @@
     <UseWPF>true</UseWPF>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <!-- Keep in step with <Version> in ..\manifest.xml. -->
-    <AssemblyVersion>1.11.22.1</AssemblyVersion>
-    <FileVersion>1.11.22.1</FileVersion>
+    <AssemblyVersion>1.11.22.2</AssemblyVersion>
+    <FileVersion>1.11.22.2</FileVersion>
     <RestoreAdditionalProjectSources>https://nuget.storage.yandexcloud.net/index.json</RestoreAdditionalProjectSources>
   </PropertyGroup>
 

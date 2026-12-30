@@ -16,6 +16,7 @@ using Torch.API;
 using Torch.API.Managers;
 using Torch.API.Plugins;
 using Torch.API.Session;
+using Torch.Managers.PatchManager;
 using Torch.Session;
 using VRage;
 using VRage.Utils;
@@ -88,6 +89,8 @@ namespace TorchPlugin
             }
 #endif
 
+            SendDirtyBlockLimitsTorchPatch.Apply(torch.Managers.GetManager<PatchManager>(), Log);
+
             sessionManager = (TorchSessionManager) torch.Managers.GetManager(typeof(TorchSessionManager));
             sessionManager.SessionStateChanged += SessionStateChanged;
 
@@ -157,6 +160,8 @@ namespace TorchPlugin
                 {
                     Log.Critical(unpatchException, "Failed to remove the Harmony patches");
                 }
+
+                SendDirtyBlockLimitsTorchPatch.Remove(Log);
             }
         }
 
