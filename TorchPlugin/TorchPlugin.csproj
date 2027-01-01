@@ -15,9 +15,11 @@
     <UseWPF>true</UseWPF>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <!-- Keep in step with <Version> in ..\manifest.xml. -->
-    <AssemblyVersion>1.11.22.2</AssemblyVersion>
-    <FileVersion>1.11.22.2</FileVersion>
+    <AssemblyVersion>1.11.22.6</AssemblyVersion>
+    <FileVersion>1.11.22.6</FileVersion>
     <RestoreAdditionalProjectSources>https://nuget.storage.yandexcloud.net/index.json</RestoreAdditionalProjectSources>
+    <!-- VRage.Native.dll is a native DLL in the game reference package; MSBuild warns that it has no metadata. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3246</MSBuildWarningsAsMessages>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -57,6 +59,8 @@
     <PackageReference Include="SpaceEngineersDedicated.ReferenceAssemblies" Version="1.211.19" ExcludeAssets="runtime" />
     <!-- SyntaxTree in PerfCountingRewriterPatch; the game ships Microsoft.CodeAnalysis 2.9.0.0. -->
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="2.9.0" ExcludeAssets="runtime" />
+    <!-- Torch.Server pins 12.0.2 transitively, but Torch ships 13.0.3 and its assemblies need 13. Compile-only. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <!-- Shipped in the zip, as before: the plugin loads its own Harmony and Unsafe. -->
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />

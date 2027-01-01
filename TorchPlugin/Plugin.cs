@@ -89,8 +89,6 @@ namespace TorchPlugin
             }
 #endif
 
-            SendDirtyBlockLimitsTorchPatch.Apply(torch.Managers.GetManager<PatchManager>(), Log);
-
             sessionManager = (TorchSessionManager) torch.Managers.GetManager(typeof(TorchSessionManager));
             sessionManager.SessionStateChanged += SessionStateChanged;
 
@@ -107,6 +105,8 @@ namespace TorchPlugin
 
                 case TorchSessionState.Loaded:
                     Log.Debug("Loaded");
+                    // Commits the pending patches of all plugins, which breaks game classes if done in Init
+                    SendDirtyBlockLimitsTorchPatch.Apply(Torch.Managers.GetManager<PatchManager>(), Log);
                     break;
 
                 case TorchSessionState.Unloading:
