@@ -2,5 +2,5 @@
 <PluginManifest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>PerformanceImprovements</Name>
   <Guid>f4b2c663-8aa9-4bec-aa91-f12dc224a8e0</Guid>
-  <Version>v1.11.22.5</Version>
+  <Version>v1.11.22.6</Version>
 </PluginManifest>

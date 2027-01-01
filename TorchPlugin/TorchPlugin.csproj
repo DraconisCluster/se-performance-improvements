@@ -15,8 +15,8 @@
     <UseWPF>true</UseWPF>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <!-- Keep in step with <Version> in ..\manifest.xml. -->
-    <AssemblyVersion>1.11.22.5</AssemblyVersion>
-    <FileVersion>1.11.22.5</FileVersion>
+    <AssemblyVersion>1.11.22.6</AssemblyVersion>
+    <FileVersion>1.11.22.6</FileVersion>
     <RestoreAdditionalProjectSources>https://nuget.storage.yandexcloud.net/index.json</RestoreAdditionalProjectSources>
     <!-- VRage.Native.dll is a native DLL in the game reference package; MSBuild warns that it has no metadata. -->
     <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3246</MSBuildWarningsAsMessages>
